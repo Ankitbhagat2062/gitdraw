@@ -1,0 +1,97 @@
+name: Build desktop apps
+
+# Builds GitDraw for Windows, macOS and Linux on every push to the AI branch.
+# Download the results from the run's "Artifacts" section (click Summary).
+on:
+  push:
+    branches: [feature/ai-studio]
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.23'
+      - name: Configure git identity for tests
+        run: |
+          git config --global user.name "ci"
+          git config --global user.email "ci@example.com"
+      - name: Test
+        run: go test ./ai/ ./git/ ./core/
+
+  build:
+    needs: test
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Windows-x64
+            os: windows-latest
+            platform: windows/amd64
+            tags: gui
+          - name: macOS-universal
+            os: macos-latest
+            platform: darwin/universal
+            tags: gui
+          - name: Linux-x64
+            os: ubuntu-latest
+            platform: linux/amd64
+            tags: gui,webkit2_41
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.23'
+
+      - name: Install Linux build dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgtk-3-dev libwebkit2gtk-4.1-dev
+
+      - name: Install Wails
+        run: go install github.com/wailsapp/wails/v2/cmd/wails@v2.11.0
+
+      - name: Build GUI
+        run: wails build -tags "${{ matrix.tags }}" -platform ${{ matrix.platform }}
+
+      - name: Package macOS app
+        if: runner.os == 'macOS'
+        run: |
+          cd build/bin
+          ditto -c -k --keepParent *.app ../../GitDraw-${{ matrix.name }}.zip
+
+      - name: Package Linux binary
+        if: runner.os == 'Linux'
+        run: |
+          cd build/bin
+          chmod +x GitDraw
+          tar -czf ../../GitDraw-${{ matrix.name }}.tar.gz GitDraw
+
+      - name: Upload (Windows)
+        if: runner.os == 'Windows'
+        uses: actions/upload-artifact@v4
+        with:
+          name: GitDraw-${{ matrix.name }}
+          path: build/bin/GitDraw.exe
+          if-no-files-found: error
+
+      - name: Upload (macOS)
+        if: runner.os == 'macOS'
+        uses: actions/upload-artifact@v4
+        with:
+          name: GitDraw-${{ matrix.name }}
+          path: GitDraw-${{ matrix.name }}.zip
+          if-no-files-found: error
+
+      - name: Upload (Linux)
+        if: runner.os == 'Linux'
+        uses: actions/upload-artifact@v4
+        with:
+          name: GitDraw-${{ matrix.name }}
+          path: GitDraw-${{ matrix.name }}.tar.gz
+          if-no-files-found: error
