@@ -9,8 +9,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/ankitbhagat2062/gitdraw/draw"
-	"github.com/ankitbhagat2062/gitdraw/git"
+	"github.com/1etu/gitdraw/draw"
+	"github.com/1etu/gitdraw/git"
 )
 
 const (
@@ -63,7 +63,7 @@ func printHelp() {
 }
 
 func printVersion() {
-	fmt.Println("gitdraw v1.0.0")
+	fmt.Println("gitdraw v1.0.5")
 }
 
 func runCLI() {

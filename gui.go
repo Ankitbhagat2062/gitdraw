@@ -12,7 +12,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/ankitbhagat2062/gitdraw/draw"
+	"github.com/1etu/gitdraw/draw"
 	"github.com/wailsapp/wails/v2"
 	"github.com/wailsapp/wails/v2/pkg/options"
 	"github.com/wailsapp/wails/v2/pkg/options/assetserver"
@@ -358,7 +358,7 @@ func printHelpGUI() {
 }
 
 func printVersionGUI() {
-	fmt.Println("gitdraw v1.0.0")
+	fmt.Println("gitdraw v1.0.5")
 }
 
 func runGUI() {
