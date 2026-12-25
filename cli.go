@@ -9,8 +9,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/1etu/gitdraw/draw"
-	"github.com/1etu/gitdraw/git"
+	"github.com/ankitbhagat2062/gitdraw/draw"
+	"github.com/ankitbhagat2062/gitdraw/git"
 )
 
 const (

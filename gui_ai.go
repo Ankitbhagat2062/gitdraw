@@ -7,8 +7,8 @@ import (
 	"encoding/json"
 	"time"
 
-	"github.com/1etu/gitdraw/ai"
-	"github.com/1etu/gitdraw/core"
+	"github.com/ankitbhagat2062/gitdraw/ai"
+	"github.com/ankitbhagat2062/gitdraw/core"
 	wailsruntime "github.com/wailsapp/wails/v2/pkg/runtime"
 )
 

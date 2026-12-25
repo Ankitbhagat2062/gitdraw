@@ -12,7 +12,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/1etu/gitdraw/draw"
+	"github.com/ankitbhagat2062/gitdraw/draw"
 	"github.com/wailsapp/wails/v2"
 	"github.com/wailsapp/wails/v2/pkg/options"
 	"github.com/wailsapp/wails/v2/pkg/options/assetserver"

@@ -13,7 +13,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/1etu/gitdraw/ai"
+	"github.com/ankitbhagat2062/gitdraw/ai"
 )
 
 func run(t *testing.T, dir string, args ...string) string {

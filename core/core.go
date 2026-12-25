@@ -14,8 +14,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/1etu/gitdraw/ai"
-	"github.com/1etu/gitdraw/git"
+	"github.com/ankitbhagat2062/gitdraw/ai"
+	"github.com/ankitbhagat2062/gitdraw/git"
 )
 
 const (
